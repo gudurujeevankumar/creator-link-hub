@@ -19,7 +19,7 @@
       "id": "edu-004",
       "title": "APICET College Predictor",
       "description": "Enter your rank, category and preferences to explore suitable MBA and MCA colleges using ML predictions trained on previously released government counselling data.",
-      "category": "DSA",
+      "category": "Projects",
       "image": "/images/placeholder.svg",
       "url": "https://ap-icet-college-predictor.vercel.app/",
       "publishedAt": "2026-11-27",
