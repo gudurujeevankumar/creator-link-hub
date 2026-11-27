@@ -16,6 +16,18 @@
   ],
   "resources": [
     {
+      "id": "edu-003",
+      "title": "EAPCET Predictor",
+      "description": "An EAPCET Rank Predictor that helps students estimate their potential rank based on exam marks and explore possible college admission opportunities.",
+      "category": "Projects",
+      "image": "/images/placeholder.svg",
+      "url": "https://ap-eamcet-college-predictor.vercel.app/",
+      "publishedAt": "2026-11-27",
+      "featured": false,
+      "active": true,
+      "order": 3
+    },
+    {
       "id": "designed-to-scale",
       "title": "Designed to Scale",
       "description": "Explore system design concepts through interactive visual explanations.",
