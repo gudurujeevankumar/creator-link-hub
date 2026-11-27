@@ -10,7 +10,7 @@ import { filterAndSortItems, loadShoppingData } from '../../services/contentServ
 
 export function ShopContent({ overrideData = null, isPreview = false }) {
   usePageMeta(
-    'Shopping & Recommendations | JEEVAN',
+    'Shopping & Recommendations | Jeevan',
     'Direct links to gadgets, creator equipment, books and useful products.'
   );
 
@@ -60,7 +60,7 @@ export function ShopContent({ overrideData = null, isPreview = false }) {
           <div className="subpage-bar">
             <Link to="/" className="back-link">
               <ArrowLeft size={18} aria-hidden="true" />
-              <span>JEEVAN</span>
+              <span>Jeevan</span>
             </Link>
             <ThemeToggle />
           </div>

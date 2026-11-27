@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { usePageMeta } from '../../hooks/usePageMeta.js';
 
 export default function AdminLogin() {
-  usePageMeta('Admin Login | JEEVAN Creator Link Hub', 'Private administrator login.');
+  usePageMeta('Admin Login | Jeevan Creator Link Hub', 'Private administrator login.');
   const { isAuthenticated, checking } = useAuth();
 
   if (checking) {
@@ -28,8 +28,7 @@ export default function AdminLogin() {
     <main className="admin-login-wrap">
       <div className="admin-login-card">
         <div className="brand-mark" style={{ justifyContent: 'center' }}>
-          <span className="brand-mark__badge" aria-hidden="true">J</span>
-          <span>JEEVAN</span>
+          <span>Jeevan</span>
         </div>
 
         <h1 className="admin-login-card__title">Creator Admin Portal</h1>

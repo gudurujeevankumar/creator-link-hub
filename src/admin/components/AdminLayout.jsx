@@ -49,8 +49,8 @@ export default function AdminLayout() {
       {/* Mobile Top Bar (<900px) */}
       <div className="admin-mobile-bar">
         <span className="brand-mark">
-          <span className="brand-mark__badge" aria-hidden="true">J</span>
-          <span>JEEVAN Admin</span>
+          <LayoutDashboard size={18} color="var(--accent-primary)" aria-hidden="true" />
+          <span>Jeevan Admin</span>
         </span>
         <button
           type="button"
@@ -67,8 +67,8 @@ export default function AdminLayout() {
       <aside className={`admin-sidebar${mobileOpen ? ' admin-sidebar--open' : ''}`}>
         <div>
           <div className="brand-mark" style={{ padding: '0 8px' }}>
-            <span className="brand-mark__badge" aria-hidden="true">J</span>
-            <span>JEEVAN Admin</span>
+            <LayoutDashboard size={18} color="var(--accent-primary)" aria-hidden="true" />
+            <span>Jeevan Admin</span>
           </div>
 
           <nav className="admin-nav" aria-label="Admin navigation">

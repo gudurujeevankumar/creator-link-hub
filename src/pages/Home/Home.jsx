@@ -10,8 +10,8 @@ import { CREATOR_PROFILE, SOCIAL_LINKS } from '../../config/socialLinks.js';
 
 export function HomeContent({ overrideSettings = null, isPreview = false }) {
   usePageMeta(
-    'JEEVAN — Telugu-first AI & Coding',
-    'Learn with Joy. Build with Curiosity. Educational resources and curated recommendations by JEEVAN.'
+    'Jeevan — Telugu-first AI & Coding',
+    'Learn with Joy. Build with Curiosity. Educational resources and curated recommendations by Jeevan.'
   );
 
   const [settings, setSettings] = useState(

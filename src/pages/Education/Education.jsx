@@ -10,7 +10,7 @@ import { filterAndSortItems, loadEducationData } from '../../services/contentSer
 
 export function EducationContent({ overrideData = null, isPreview = false }) {
   usePageMeta(
-    'Education & Learning | JEEVAN',
+    'Education & Learning | Jeevan',
     'Direct links to DSA, React, JavaScript, System Design, AI tools and learning resources.'
   );
 
@@ -60,7 +60,7 @@ export function EducationContent({ overrideData = null, isPreview = false }) {
           <div className="subpage-bar">
             <Link to="/" className="back-link">
               <ArrowLeft size={18} aria-hidden="true" />
-              <span>JEEVAN</span>
+              <span>Jeevan</span>
             </Link>
             <ThemeToggle />
           </div>

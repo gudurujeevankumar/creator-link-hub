@@ -4,8 +4,8 @@ export const CREATOR_PROFILE = {
   tagline: 'Learn with Joy. Build with Curiosity.',
   description:
     'Sharing practical DSA, System Design, React, JavaScript and AI resources for Telugu developers and learners.',
-  avatar: '/images/profile/placeholder.svg',
-  avatarAlt: 'JEEVAN initials avatar placeholder',
+  avatar: '/images/profile/avatar.jpg',
+  avatarAlt: 'Jeevan Kumar Guduru',
 };
 
 export const SOCIAL_LINKS = {
