@@ -157,7 +157,7 @@ export function validateResourceRecord(record, section) {
     }
   }
 
-  if (typeof record.id !== 'string' || !/^(edu|shop)-[a-z0-9-]{2,32}$/.test(record.id)) {
+  if (typeof record.id !== 'string' || !/^[a-z0-9][a-z0-9-]{2,48}$/.test(record.id)) {
     throw new Error('Invalid resource id.');
   }
   if (typeof record.title !== 'string' || record.title.trim().length === 0 || record.title.length > 200) {

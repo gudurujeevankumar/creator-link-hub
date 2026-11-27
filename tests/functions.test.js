@@ -81,6 +81,41 @@ describe('Netlify Functions integration (mocked GitHub API)', () => {
     assert.ok(okRes.multiValueHeaders['Set-Cookie'][0].startsWith('__Host-session='));
   });
 
+  it('github-api allows same-origin GET with Referer/Sec-Fetch-Site and blocks POST without Origin', async () => {
+    const encrypted = encryptSessionPayload(KEY, {
+      token: 'ghu_owner',
+      login: 'gudurujeevankumar',
+      exp: Math.floor(Date.now() / 1000) + 3600,
+    });
+    const cookie = `${SESSION_COOKIE_NAME}=${encodeURIComponent(encrypted)}`;
+
+    const getRes = await githubApiHandler(
+      {
+        httpMethod: 'GET',
+        headers: {
+          referer: 'https://jeevan.netlify.app/admin/dashboard',
+          cookie,
+        },
+        queryStringParameters: { action: 'session' },
+      },
+      {},
+      { env: ENV }
+    );
+    assert.equal(getRes.statusCode, 200);
+    assert.equal(JSON.parse(getRes.body).authenticated, true);
+
+    const postNoOrigin = await githubApiHandler(
+      {
+        httpMethod: 'POST',
+        headers: { cookie },
+        body: JSON.stringify({ action: 'publish-batch' }),
+      },
+      {},
+      { env: ENV }
+    );
+    assert.equal(postNoOrigin.statusCode, 403);
+  });
+
   it('github-api blocks unauthenticated requests', async () => {
     const res = await githubApiHandler(
       {

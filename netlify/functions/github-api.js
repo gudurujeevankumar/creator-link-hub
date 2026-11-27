@@ -22,7 +22,7 @@ export async function handler(event, context, { fetchImpl = fetch, env = process
     const config = getServerConfig(env);
     const headers = event.headers || {};
 
-    if (!verifyOrigin(headers, config.allowedOrigin)) {
+    if (!verifyOrigin(headers, config.allowedOrigin, event.httpMethod)) {
       return jsonResponse(403, { error: 'Origin verification failed.' });
     }
 

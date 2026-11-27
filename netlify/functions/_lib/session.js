@@ -83,15 +83,39 @@ export function clearOAuthTempCookie(name) {
   return `${name}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
 }
 
-export function verifyOrigin(headers, allowedOrigin) {
+export function verifyOrigin(headers, allowedOrigin, method = 'POST') {
   if (!allowedOrigin) return false;
-  const origin = headers.origin || headers.Origin;
-  if (!origin) return false;
+  let expectedOrigin;
   try {
-    return new URL(origin).origin === new URL(allowedOrigin).origin;
+    expectedOrigin = new URL(allowedOrigin).origin;
   } catch {
     return false;
   }
+
+  const origin = headers.origin || headers.Origin;
+  if (origin) {
+    try {
+      return new URL(origin).origin === expectedOrigin;
+    } catch {
+      return false;
+    }
+  }
+
+  // Browsers omit Origin on same-origin GET requests; allow only if Referer or Sec-Fetch-Site confirms same-origin
+  if (String(method).toUpperCase() === 'GET') {
+    const referer = headers.referer || headers.Referer;
+    if (referer) {
+      try {
+        return new URL(referer).origin === expectedOrigin;
+      } catch {
+        return false;
+      }
+    }
+    const fetchSite = headers['sec-fetch-site'] || headers['Sec-Fetch-Site'];
+    return fetchSite === 'same-origin';
+  }
+
+  return false;
 }
 
 export function jsonResponse(statusCode, body, multiValueHeaders = {}) {
