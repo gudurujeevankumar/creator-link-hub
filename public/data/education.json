@@ -16,9 +16,21 @@
   ],
   "resources": [
     {
+      "id": "edu-004",
+      "title": "APICET College Predictor",
+      "description": "Enter your rank, category and preferences to explore suitable MBA and MCA colleges using ML predictions trained on previously released government counselling data.",
+      "category": "DSA",
+      "image": "/images/placeholder.svg",
+      "url": "https://ap-icet-college-predictor.vercel.app/",
+      "publishedAt": "2026-11-27",
+      "featured": false,
+      "active": true,
+      "order": 1
+    },
+    {
       "id": "edu-003",
       "title": "EAPCET Predictor",
-      "description": "An EAPCET Rank Predictor that helps students estimate their potential rank based on exam marks and explore possible college admission opportunities.",
+      "description": "Enter your rank, category and preferences to discover suitable colleges using ML predictions trained on previously released government counselling data.",
       "category": "Projects",
       "image": "/images/placeholder.svg",
       "url": "https://ap-eamcet-college-predictor.vercel.app/",
