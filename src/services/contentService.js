@@ -71,11 +71,11 @@ export function filterAndSortItems(items, { search = '', category = 'All', activ
       return true;
     })
     .sort((a, b) => {
-      const dateA = String(a.publishedAt || '');
-      const dateB = String(b.publishedAt || '');
-      if (dateA !== dateB) {
-        return dateB.localeCompare(dateA);
+      const orderA = Number(a.order) || 9999;
+      const orderB = Number(b.order) || 9999;
+      if (orderA !== orderB) {
+        return orderA - orderB;
       }
-      return (Number(a.order) || 9999) - (Number(b.order) || 9999);
+      return String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
     });
 }

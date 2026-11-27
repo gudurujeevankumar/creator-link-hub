@@ -216,6 +216,29 @@ export function AdminDraftProvider({ children }) {
     }));
   }, []);
 
+  const reorderSectionItems = useCallback((section, orderedIds) => {
+    setDraft((prev) => {
+      const next = deepClone(prev);
+      const isShop = section === 'shopping';
+      const listKey = isShop ? 'products' : 'resources';
+      const currentList = next[section][listKey];
+      const byId = new Map(currentList.map((item) => [item.id, item]));
+
+      const reordered = orderedIds
+        .map((id) => byId.get(id))
+        .filter(Boolean)
+        .map((item, idx) => ({ ...item, order: idx + 1 }));
+
+      if (reordered.length !== currentList.length) {
+        return prev;
+      }
+
+      next[section][listKey] = reordered;
+      next[section].lastUpdated = getTodayIsoDate();
+      return next;
+    });
+  }, []);
+
   const discardDrafts = useCallback(() => {
     setDraft(deepClone(committed));
     setPendingImages({});
@@ -289,6 +312,7 @@ export function AdminDraftProvider({ children }) {
         deleteShoppingItem,
         updateCategories,
         updateSettings,
+        reorderSectionItems,
         discardDrafts,
         publishBatch,
       }}

@@ -1,5 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Edit3, Eye, EyeOff, Plus, Star, Trash2 } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUp,
+  Edit3,
+  Eye,
+  EyeOff,
+  GripVertical,
+  Plus,
+  Star,
+  Trash2,
+} from 'lucide-react';
 import { useAdminDraft } from '../../context/AdminDraftContext.jsx';
 import { filterAndSortItems } from '../../services/contentService.js';
 import { PLACEHOLDER_IMAGE } from '../../utils/constants.js';
@@ -14,6 +24,7 @@ export default function ResourceManager({ section }) {
     deleteEducationItem,
     saveShoppingItem,
     deleteShoppingItem,
+    reorderSectionItems,
   } = useAdminDraft();
 
   const items = isShopping ? draft.shopping.products : draft.education.resources;
@@ -25,6 +36,10 @@ export default function ResourceManager({ section }) {
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [editingItem, setEditingItem] = useState(null);
   const [showForm, setShowForm] = useState(false);
+  const [draggedId, setDraggedId] = useState(null);
+  const [dragOverId, setDragOverId] = useState(null);
+
+  const isFiltered = search.trim() !== '' || categoryFilter !== 'All';
 
   const filteredItems = useMemo(
     () =>
@@ -35,6 +50,34 @@ export default function ResourceManager({ section }) {
       }),
     [items, search, categoryFilter]
   );
+
+  const moveByOffset = (index, offset) => {
+    if (isFiltered) return;
+    const targetIndex = index + offset;
+    if (targetIndex < 0 || targetIndex >= filteredItems.length) return;
+    const ids = filteredItems.map((i) => i.id);
+    const [moved] = ids.splice(index, 1);
+    ids.splice(targetIndex, 0, moved);
+    reorderSectionItems(section, ids);
+  };
+
+  const handleDropOn = (targetId) => {
+    if (isFiltered || !draggedId || draggedId === targetId) {
+      setDraggedId(null);
+      setDragOverId(null);
+      return;
+    }
+    const ids = filteredItems.map((i) => i.id);
+    const fromIdx = ids.indexOf(draggedId);
+    const toIdx = ids.indexOf(targetId);
+    if (fromIdx >= 0 && toIdx >= 0) {
+      const [moved] = ids.splice(fromIdx, 1);
+      ids.splice(toIdx, 0, moved);
+      reorderSectionItems(section, ids);
+    }
+    setDraggedId(null);
+    setDragOverId(null);
+  };
 
   const handleToggle = (item, field) => {
     saveItem({ ...item, [field]: !item[field] });
@@ -104,11 +147,46 @@ export default function ResourceManager({ section }) {
           </div>
         ) : (
           <div className="admin-table-list">
-            {filteredItems.map((item) => {
+            {filteredItems.map((item, idx) => {
               const thumbSrc = pendingImages[item.image]?.previewUrl || item.image || PLACEHOLDER_IMAGE;
+              const isDragging = draggedId === item.id;
+              const isDragOver = dragOverId === item.id && draggedId !== item.id;
               return (
-                <div key={item.id} className="admin-item-row">
+                <div
+                  key={item.id}
+                  className={`admin-item-row${isDragging ? ' admin-item-row--dragging' : ''}${isDragOver ? ' admin-item-row--drag-over' : ''}`}
+                  draggable={!isFiltered}
+                  onDragStart={(e) => {
+                    setDraggedId(item.id);
+                    e.dataTransfer.effectAllowed = 'move';
+                  }}
+                  onDragOver={(e) => {
+                    if (isFiltered) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    if (dragOverId !== item.id) setDragOverId(item.id);
+                  }}
+                  onDragLeave={() => {
+                    if (dragOverId === item.id) setDragOverId(null);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    handleDropOn(item.id);
+                  }}
+                  onDragEnd={() => {
+                    setDraggedId(null);
+                    setDragOverId(null);
+                  }}
+                >
                   <div className="admin-item-row__main">
+                    <span
+                      className={`drag-handle${isFiltered ? ' drag-handle--disabled' : ''}`}
+                      title={isFiltered ? 'Clear search/filter to reorder' : 'Drag to reorder'}
+                      aria-hidden="true"
+                    >
+                      <GripVertical size={16} />
+                    </span>
+
                     <img
                       src={thumbSrc}
                       alt=""
@@ -128,6 +206,28 @@ export default function ResourceManager({ section }) {
                   </div>
 
                   <div className="admin-item-row__actions">
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={isFiltered || idx === 0}
+                      onClick={() => moveByOffset(idx, -1)}
+                      title={isFiltered ? 'Clear search/filter to reorder' : 'Move up'}
+                      aria-label={`Move ${item.title} up`}
+                    >
+                      <ArrowUp size={14} />
+                    </button>
+
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={isFiltered || idx === filteredItems.length - 1}
+                      onClick={() => moveByOffset(idx, 1)}
+                      title={isFiltered ? 'Clear search/filter to reorder' : 'Move down'}
+                      aria-label={`Move ${item.title} down`}
+                    >
+                      <ArrowDown size={14} />
+                    </button>
+
                     <button
                       type="button"
                       className="btn btn-secondary btn-sm"
