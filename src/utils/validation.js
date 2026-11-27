@@ -14,7 +14,7 @@ export function getFaviconUrl(value) {
   if (!isValidHttpUrl(value)) return null;
   try {
     const parsed = new URL(value.trim());
-    return `${parsed.origin}/favicon.ico`;
+    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(parsed.hostname)}&sz=128`;
   } catch {
     return null;
   }

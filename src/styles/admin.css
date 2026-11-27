@@ -1,4 +1,14 @@
 /* Admin Login */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+  min-height: 40px;
+}
+
 .admin-login-wrap {
   min-height: 100dvh;
   display: grid;
