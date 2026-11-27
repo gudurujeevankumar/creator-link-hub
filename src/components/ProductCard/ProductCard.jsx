@@ -1,22 +1,23 @@
 import { useState } from 'react';
 import { ExternalLink, Info, ShoppingBag } from 'lucide-react';
 import { PLACEHOLDER_IMAGE } from '../../utils/constants.js';
-import { isValidHttpUrl } from '../../utils/validation.js';
+import { getFaviconUrl, isValidHttpUrl } from '../../utils/validation.js';
 
 export default function ProductCard({ product }) {
   const [imgFailed, setImgFailed] = useState(false);
   const safeUrl = isValidHttpUrl(product.url) ? product.url : null;
-  const hasCustomImage =
-    product.image && product.image !== PLACEHOLDER_IMAGE && !imgFailed;
+  const hasCustomImage = Boolean(product.image && product.image !== PLACEHOLDER_IMAGE);
+  const faviconUrl = !hasCustomImage ? getFaviconUrl(safeUrl) : null;
+  const displaySrc = !imgFailed ? (hasCustomImage ? product.image : faviconUrl) : null;
 
   const content = (
     <>
       <div className="link-card__left">
-        {hasCustomImage ? (
+        {displaySrc ? (
           <img
-            src={product.image}
+            src={displaySrc}
             alt={product.title}
-            className="link-card__thumb"
+            className={`link-card__thumb${!hasCustomImage ? ' link-card__thumb--favicon' : ''}`}
             loading="lazy"
             onError={() => setImgFailed(true)}
           />

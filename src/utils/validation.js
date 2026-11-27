@@ -10,6 +10,16 @@ export function isValidHttpUrl(value) {
   }
 }
 
+export function getFaviconUrl(value) {
+  if (!isValidHttpUrl(value)) return null;
+  try {
+    const parsed = new URL(value.trim());
+    return `${parsed.origin}/favicon.ico`;
+  } catch {
+    return null;
+  }
+}
+
 export function isValidIsoDate(value) {
   if (!value || typeof value !== 'string') return false;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;

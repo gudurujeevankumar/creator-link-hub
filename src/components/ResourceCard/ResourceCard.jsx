@@ -2,22 +2,23 @@ import { useState } from 'react';
 import { BookOpen, ExternalLink } from 'lucide-react';
 import { PLACEHOLDER_IMAGE } from '../../utils/constants.js';
 import { formatDisplayDate } from '../../utils/dateUtils.js';
-import { isValidHttpUrl } from '../../utils/validation.js';
+import { getFaviconUrl, isValidHttpUrl } from '../../utils/validation.js';
 
 export default function ResourceCard({ resource }) {
   const [imgFailed, setImgFailed] = useState(false);
   const safeUrl = isValidHttpUrl(resource.url) ? resource.url : null;
-  const hasCustomImage =
-    resource.image && resource.image !== PLACEHOLDER_IMAGE && !imgFailed;
+  const hasCustomImage = Boolean(resource.image && resource.image !== PLACEHOLDER_IMAGE);
+  const faviconUrl = !hasCustomImage ? getFaviconUrl(safeUrl) : null;
+  const displaySrc = !imgFailed ? (hasCustomImage ? resource.image : faviconUrl) : null;
 
   const content = (
     <>
       <div className="link-card__left">
-        {hasCustomImage ? (
+        {displaySrc ? (
           <img
-            src={resource.image}
+            src={displaySrc}
             alt={resource.title}
-            className="link-card__thumb"
+            className={`link-card__thumb${!hasCustomImage ? ' link-card__thumb--favicon' : ''}`}
             loading="lazy"
             onError={() => setImgFailed(true)}
           />

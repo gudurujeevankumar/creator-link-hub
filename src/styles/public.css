@@ -339,6 +339,11 @@
   flex-shrink: 0;
 }
 
+.link-card__thumb--favicon {
+  object-fit: contain;
+  padding: 8px;
+}
+
 .link-card__icon-box {
   width: 46px;
   height: 46px;
