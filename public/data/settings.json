@@ -1,0 +1,16 @@
+{
+  "profile": {
+    "brand": "JEEVAN",
+    "identity": "Telugu-first AI & Coding",
+    "tagline": "Learn with Joy. Build with Curiosity.",
+    "description": "Sharing practical DSA, System Design, React, JavaScript and AI resources for Telugu developers and learners."
+  },
+  "socialLinks": {
+    "youtube": "https://www.youtube.com/@JeevanKumarGuduru",
+    "instagram": "https://www.instagram.com/jeevankumarguduru_official",
+    "github": "https://github.com/gudurujeevankumar",
+    "linkedin": "https://www.linkedin.com/in/gudurujeevankumar/",
+    "portfolio": "https://gudurujeevankumarportfolio.netlify.app/",
+    "email": "jeevankumarguduru7@gmail.com"
+  }
+}

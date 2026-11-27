@@ -1,0 +1,43 @@
+{
+  "lastUpdated": "2026-11-27",
+  "categories": [
+    "DSA",
+    "System Design",
+    "React.js",
+    "JavaScript",
+    "HTML & CSS",
+    "MERN Stack",
+    "Python",
+    "AI Tools",
+    "Web Development",
+    "Interview Preparation",
+    "Projects",
+    "Other Resources"
+  ],
+  "resources": [
+    {
+      "id": "designed-to-scale",
+      "title": "Designed to Scale",
+      "description": "Explore system design concepts through interactive visual explanations.",
+      "category": "System Design",
+      "image": "/images/placeholder.svg",
+      "url": "https://designed-to-scale.vercel.app/",
+      "publishedAt": "2026-11-27",
+      "featured": false,
+      "active": true,
+      "order": 1
+    },
+    {
+      "id": "byte-sized-algorithms",
+      "title": "Byte-Sized Algorithms",
+      "description": "Learn data structures and algorithms through interactive, step-by-step explanations.",
+      "category": "DSA",
+      "image": "/images/placeholder.svg",
+      "url": "https://byte-sized-algorithms.vercel.app/",
+      "publishedAt": "2026-11-26",
+      "featured": false,
+      "active": true,
+      "order": 2
+    }
+  ]
+}
