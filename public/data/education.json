@@ -16,30 +16,6 @@
   ],
   "resources": [
     {
-      "id": "edu-004",
-      "title": "APICET College Predictor",
-      "description": "Enter your rank, category and preferences to explore suitable MBA and MCA colleges using ML predictions trained on previously released government counselling data.",
-      "category": "Projects",
-      "image": "/images/placeholder.svg",
-      "url": "https://ap-icet-college-predictor.vercel.app/",
-      "publishedAt": "2026-11-27",
-      "featured": false,
-      "active": true,
-      "order": 1
-    },
-    {
-      "id": "edu-003",
-      "title": "EAPCET Predictor",
-      "description": "Enter your rank, category and preferences to discover suitable colleges using ML predictions trained on previously released government counselling data.",
-      "category": "Projects",
-      "image": "/images/placeholder.svg",
-      "url": "https://ap-eamcet-college-predictor.vercel.app/",
-      "publishedAt": "2026-11-27",
-      "featured": false,
-      "active": true,
-      "order": 4
-    },
-    {
       "id": "designed-to-scale",
       "title": "Designed to Scale",
       "description": "Explore system design concepts through interactive visual explanations.",
@@ -62,6 +38,30 @@
       "featured": false,
       "active": true,
       "order": 2
+    },
+    {
+      "id": "edu-004",
+      "title": "APICET College Predictor",
+      "description": "Enter your rank, category and preferences to explore suitable MBA and MCA colleges using ML predictions trained on previously released government counselling data.",
+      "category": "Projects",
+      "image": "/images/placeholder.svg",
+      "url": "https://ap-icet-college-predictor.vercel.app/",
+      "publishedAt": "2026-11-27",
+      "featured": false,
+      "active": true,
+      "order": 3
+    },
+    {
+      "id": "edu-003",
+      "title": "EAPCET Predictor",
+      "description": "Enter your rank, category and preferences to discover suitable colleges using ML predictions trained on previously released government counselling data.",
+      "category": "Projects",
+      "image": "/images/placeholder.svg",
+      "url": "https://ap-eamcet-college-predictor.vercel.app/",
+      "publishedAt": "2026-11-27",
+      "featured": false,
+      "active": true,
+      "order": 4
     }
   ]
 }
