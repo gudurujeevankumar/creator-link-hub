@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, ShoppingBag } from 'lucide-react';
 import Footer from '../../components/Footer/Footer.jsx';
 import SocialLinks from '../../components/SocialLinks/SocialLinks.jsx';
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle.jsx';
 import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { loadSettingsData } from '../../services/contentService.js';
 import { CREATOR_PROFILE, SOCIAL_LINKS } from '../../config/socialLinks.js';
@@ -37,6 +38,11 @@ export function HomeContent({ overrideSettings = null, isPreview = false }) {
   return (
     <div className="public-shell">
       <main className="public-main">
+        {!isPreview && (
+          <div className="home-top-bar">
+            <ThemeToggle />
+          </div>
+        )}
         {/* Creator Profile */}
         <section className="bio-profile" aria-label="Creator profile">
           <img

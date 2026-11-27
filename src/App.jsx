@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
 import { AdminDraftProvider } from './context/AdminDraftContext.jsx';
 import Home from './pages/Home/Home.jsx';
 import Education from './pages/Education/Education.jsx';
@@ -61,33 +62,35 @@ function NotFound() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Suspense fallback={<PageFallback />}>
-          <Routes>
-            {/* Public routes */}
-            <Route path="/" element={<Home />} />
-            <Route path="/education" element={<Education />} />
-            <Route path="/shop" element={<Shop />} />
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
+              {/* Public routes */}
+              <Route path="/" element={<Home />} />
+              <Route path="/education" element={<Education />} />
+              <Route path="/shop" element={<Shop />} />
 
-            {/* Admin auth routes */}
-            <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin/callback" element={<AdminCallback />} />
+              {/* Admin auth routes */}
+              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route path="/admin/callback" element={<AdminCallback />} />
 
-            {/* Protected admin routes */}
-            <Route path="/admin" element={<ProtectedAdminRoute />}>
-              <Route index element={<Navigate to="/admin/dashboard" replace />} />
-              <Route path="dashboard" element={<AdminDashboard />} />
-              <Route path="education" element={<ResourceManager section="education" />} />
-              <Route path="shop" element={<ResourceManager section="shopping" />} />
-              <Route path="categories" element={<CategoriesManager />} />
-              <Route path="settings" element={<SettingsManager />} />
-            </Route>
+              {/* Protected admin routes */}
+              <Route path="/admin" element={<ProtectedAdminRoute />}>
+                <Route index element={<Navigate to="/admin/dashboard" replace />} />
+                <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="education" element={<ResourceManager section="education" />} />
+                <Route path="shop" element={<ResourceManager section="shopping" />} />
+                <Route path="categories" element={<CategoriesManager />} />
+                <Route path="settings" element={<SettingsManager />} />
+              </Route>
 
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
-    </AuthProvider>
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

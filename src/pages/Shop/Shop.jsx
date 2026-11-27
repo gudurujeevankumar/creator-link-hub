@@ -4,6 +4,7 @@ import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import Footer from '../../components/Footer/Footer.jsx';
 import SearchBar from '../../components/SearchBar/SearchBar.jsx';
 import ProductCard from '../../components/ProductCard/ProductCard.jsx';
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle.jsx';
 import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { filterAndSortItems, loadShoppingData } from '../../services/contentService.js';
 
@@ -61,6 +62,7 @@ export function ShopContent({ overrideData = null, isPreview = false }) {
               <ArrowLeft size={18} aria-hidden="true" />
               <span>JEEVAN</span>
             </Link>
+            <ThemeToggle />
           </div>
         )}
 

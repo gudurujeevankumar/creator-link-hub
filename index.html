@@ -20,7 +20,18 @@
       name="twitter:description"
       content="Learn with Joy. Build with Curiosity. Educational resources and recommendations by JEEVAN."
     />
-    <meta name="theme-color" content="#F7F9FC" />
+    <meta name="theme-color" content="#F8FAFC" />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('jeevan-theme-preference');
+          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = (pref === 'light' || pref === 'dark') ? pref : (sysDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

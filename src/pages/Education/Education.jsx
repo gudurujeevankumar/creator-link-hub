@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen } from 'lucide-react';
 import Footer from '../../components/Footer/Footer.jsx';
 import SearchBar from '../../components/SearchBar/SearchBar.jsx';
 import ResourceCard from '../../components/ResourceCard/ResourceCard.jsx';
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle.jsx';
 import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { filterAndSortItems, loadEducationData } from '../../services/contentService.js';
 
@@ -61,6 +62,7 @@ export function EducationContent({ overrideData = null, isPreview = false }) {
               <ArrowLeft size={18} aria-hidden="true" />
               <span>JEEVAN</span>
             </Link>
+            <ThemeToggle />
           </div>
         )}
 
