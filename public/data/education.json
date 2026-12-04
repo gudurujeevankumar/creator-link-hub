@@ -19,7 +19,7 @@
       "id": "edu-006",
       "title": "BoardUI — React UI Components & MCP Server for Coding Agents",
       "description": "BoardUI is a React design system and component library built for dashboards and agentic interfaces. You can copy component source code directly or install components with the CLI, and connect the BoardUI MCP server to AI coding agents (such as Claude Code, Cursor, VS Code, or Codex) so agents can browse the registry, read usage examples, and add components straight into your project.",
-      "category": "DSA",
+      "category": "React.js",
       "image": "/images/education/edu-006-boardui-react-ui-components-mcp-.png",
       "url": "https://www.boardui.com",
       "publishedAt": "2026-12-04",
