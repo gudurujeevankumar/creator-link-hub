@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-07",
   "categories": [
     "DSA",
     "System Design",
@@ -15,6 +15,18 @@
     "Other Resources"
   ],
   "resources": [
+    {
+      "id": "edu-007",
+      "title": "Well-Structured Queries – Interactive Visual SQL Course Website",
+      "description": "An interactive visual SQL learning platform that animates how database queries execute step by step and connect to real app interfaces. Covers 57 lessons across SELECT, joins, aggregations, CTEs, window functions, indexing, and database design with live row-level tracing.",
+      "category": "DSA",
+      "image": "/images/education/edu-007-well-structured-queries-interact.png",
+      "url": "https://well-structured-queries.vercel.app/",
+      "publishedAt": "2026-12-07",
+      "featured": false,
+      "active": true,
+      "order": 1
+    },
     {
       "id": "edu-006",
       "title": "BoardUI — React UI Components & MCP Server for Coding Agents",
